@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Site</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+body{background:linear-gradient(120deg,#1e3c72,#2a5298);color:#fff}
+
+/* NAVBAR */
+nav{
+display:flex;justify-content:space-between;align-items:center;
+padding:15px 50px;background:rgba(0,0,0,0.4);backdrop-filter:blur(10px);
+position:sticky;top:0;
+}
+nav h1{color:#00eaff}
+nav ul{display:flex;gap:20px;list-style:none}
+nav a{color:#fff;text-decoration:none;transition:.3s}
+nav a:hover{color:#00eaff}
+
+/* HERO */
+.hero{
+height:90vh;display:flex;flex-direction:column;
+justify-content:center;align-items:center;text-align:center;
+}
+.hero h2{font-size:50px;margin-bottom:20px}
+.hero button{
+padding:12px 30px;border:none;border-radius:30px;
+background:#00eaff;color:#000;font-size:18px;
+cursor:pointer;transition:.3s;
+}
+.hero button:hover{transform:scale(1.1)}
+
+/* CARDS */
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;padding:50px;
+}
+.card{
+background:rgba(255,255,255,0.1);
+padding:20px;border-radius:20px;
+backdrop-filter:blur(10px);
+transition:.3s;
+}
+.card:hover{transform:translateY(-10px)}
+
+/* PORTFOLIO */
+.portfolio{
+padding:50px;text-align:center;
+}
+.portfolio img{
+width:100%;border-radius:15px;
+transition:.3s;
+}
+.portfolio img:hover{transform:scale(1.05)}
+
+/* MODAL */
+.modal{
+display:none;position:fixed;top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,0.8);
+justify-content:center;align-items:center;
+}
+.modal-content{
+background:#fff;color:#000;
+padding:30px;border-radius:15px;
+}
+
+/* CONTACT */
+.contact{
+padding:50px;text-align:center;
+}
+input,textarea{
+width:80%;padding:10px;margin:10px;
+border:none;border-radius:10px;
+}
+button.send{
+background:#00eaff;border:none;padding:10px 25px;
+border-radius:20px;cursor:pointer;
+}
+
+/* ANIMATION */
+.fade{
+opacity:0;transform:translateY(40px);
+transition:1s;
+}
+.fade.show{
+opacity:1;transform:translateY(0);
+}
+</style>
+
+</head>
+
+<body>
+
+<nav>
+<h1>MySite</h1>
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#portfolio">Portfolio</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<section class="hero">
+<h2>🚀 Eng Zo'r Zamonaviy Sayt</h2>
+<p>Ko‘p funksiyali premium dizayn</p>
+<br>
+<button onclick="openModal()">Boshlash</button>
+</section>
+
+<section class="cards fade" id="services">
+<div class="card">💻 Web Development</div>
+<div class="card">📱 App Development</div>
+<div class="card">🎨 Design</div>
+<div class="card">📈 Marketing</div>
+</section>
+
+<section class="portfolio fade" id="portfolio">
+<h2>Portfolio</h2>
+<br>
+<img src="https://picsum.photos/400/200">
+<br><br>
+<img src="https://picsum.photos/401/200">
+</section>
+
+<section class="contact fade" id="contact">
+<h2>Aloqa</h2>
+<input type="text" placeholder="Ismingiz"><br>
+<input type="email" placeholder="Email"><br>
+<textarea placeholder="Xabar"></textarea><br>
+<button class="send">Yuborish</button>
+</section>
+
+<div class="modal" id="modal">
+<div class="modal-content">
+<h2>Salom 👋</h2>
+<p>Saytga xush kelibsiz!</p>
+<br>
+<button onclick="closeModal()">Yopish</button>
+</div>
+</div>
+
+<script>
+
+/* MODAL */
+function openModal(){
+document.getElementById('modal').style.display='flex';
+}
+function closeModal(){
+document.getElementById('modal').style.display='none';
+}
+
+/* SCROLL ANIMATION */
+let fades=document.querySelectorAll('.fade');
+
+window.addEventListener('scroll',()=>{
+fades.forEach(el=>{
+let top=el.getBoundingClientRect().top;
+if(top<window.innerHeight-100){
+el.classList.add('show');
+}
+});
+});
+
+</script>
+
+</body>
+</html>
